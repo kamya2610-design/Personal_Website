@@ -13,7 +13,7 @@ export function AboutPage() {
 
           <p className={styles.slug}>FADE IN:</p>
 
-          <p className={styles.scene}>INT. NEW YORK CITY — PRESENT DAY</p>
+          <p className={styles.scene}>INT. INDIA — PRESENT DAY</p>
           <p className={styles.action}>{BIO}</p>
 
           <p className={styles.transition}>CUT TO:</p>

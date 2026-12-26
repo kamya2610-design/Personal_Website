@@ -5,7 +5,7 @@ export const HEADSHOT_SRC = "about/headshot.jpg";
 export const RESUME_PDF_SRC = "about/resume.pdf";
 
 export const BIO =
-  "Kamya Agarwal is a filmmaker and photographer based in New York, pursuing a Bachelor of Science in Media, Culture, and Communication at NYU with a triple minor in Film and Television Production, Creative Writing, and Business of Entertainment, Media and Technology. Her journey as a filmmaker began with her first Bollywood film on the big screen — instead of focusing on the actors, she was captivated by the minds behind the story. She aims to infuse Desi cultural elements into her creative work.";
+  "Kamya is an NYU studied filmmaker and editor, based in India. Growing up in Jaipur, she has always been surrounded by a lot of heritage and art and only after leaving the nest realized the importance of Indian culture. She is passionate about editing and color grading, and showcasing local stories and art through that form. She is always eager to meet new people and capture new experiences.";
 
 export type SkillGroup = {
   label: string;
