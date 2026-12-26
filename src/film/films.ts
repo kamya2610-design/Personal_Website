@@ -7,6 +7,7 @@ export type Film = {
   slug: string;
   title: string;
   youtubeId: string;
+  /** Path without the `-<width>.webp` suffix; see scripts/build-film-posters.ts */
   poster?: string;
   year?: number;
   synopsis?: string;
@@ -19,7 +20,7 @@ export const FILMS: Film[] = [
     slug: "bring-it-home",
     title: "Bring It Home",
     youtubeId: "3GvdTXXN-yo",
-    poster: "film/bring-it-home.jpg",
+    poster: "film/bring-it-home",
     crew: [
       { role: "Directed By", names: ["Georgia Cohen"] },
       { role: "Cinematography By", names: ["Ryan Goldberg", "Georgia Cohen"] },
@@ -46,7 +47,7 @@ export const FILMS: Film[] = [
     slug: "chitrakar",
     title: "Chitrakar",
     youtubeId: "n7qGHqPOa5w",
-    poster: "film/chitrakar.jpg",
+    poster: "film/chitrakar",
     year: 2025,
     synopsis:
       "Chitrakar is a visual journey into the heart of Jaipur's City Palace, uncovering the timeless tradition of Indian Miniature art. Through the faded yet vibrant walls, intricate murals, and delicate detailing, the documentary pays homage not just to the art—but to the unnamed chitrakars, master painters, and artisans who breathed life into the palace's grandeur.",
@@ -62,7 +63,7 @@ export const FILMS: Film[] = [
     slug: "mission-not-yet-written",
     title: "Mission Not Yet Written",
     youtubeId: "THE9RFTEFFI",
-    poster: "film/mission-not-yet-written.png",
+    poster: "film/mission-not-yet-written",
     year: 2025,
     synopsis:
       "Mission: Not Yet Written centers around a writer struggling with a relentless case of writer's block—until one day, a LEGO figurine on his desk suddenly springs to life.",
@@ -77,7 +78,7 @@ export const FILMS: Film[] = [
     slug: "fusion-film-festival",
     title: "Fusion Film Festival Reel",
     youtubeId: "TOQt54I1vnY",
-    poster: "film/fusion-film-festival.png",
+    poster: "film/fusion-film-festival",
     year: 2024,
     synopsis:
       "The Fusion Film Festival is New York University's Film and Television Festival dedicated to celebrating women in film, television, and new media. Our mission is to encourage, promote, and inspire women filmmakers and the collaboration between the sexes. Every spring, Fusion mounts a multi-day film festival with multiple screenings, industry panels, pitch meetings, master-classes, retrospectives, and student showcases.",
@@ -86,7 +87,7 @@ export const FILMS: Film[] = [
     slug: "early-in-bed",
     title: "Early in Bed",
     youtubeId: "FiJSYecmWwc",
-    poster: "film/early-in-bed.png",
+    poster: "film/early-in-bed",
     year: 2024,
     crew: [
       { role: "Directed By", names: ["Devansh Saraf"] },
@@ -102,4 +103,15 @@ export const FILMS: Film[] = [
 
 export const getYoutubeThumbnail = (youtubeId: string): string => `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`;
 
-export const getFilmPoster = (film: Film): string => film.poster ?? getYoutubeThumbnail(film.youtubeId);
+const POSTER_WIDTHS = [800, 1280, 1920];
+
+export const getFilmPoster = (film: Film): { src: string; srcSet?: string } => {
+  if (!film.poster) {
+    return { src: getYoutubeThumbnail(film.youtubeId) };
+  }
+
+  return {
+    srcSet: POSTER_WIDTHS.map((width) => `${film.poster}-${width}.webp ${width}w`).join(", "),
+    src: `${film.poster}-1280.webp`,
+  };
+};

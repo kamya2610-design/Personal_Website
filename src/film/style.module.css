@@ -50,15 +50,21 @@
   flex: 0 0 92vw;
   height: 100%;
   scroll-snap-align: start;
-  background-size: cover;
-  background-position: center;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
 }
 
-.filmCard::before {
+.filmCardImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.filmCard::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -66,7 +72,7 @@
   transition: background 0.3s ease;
 }
 
-.filmCard:hover::before {
+.filmCard:hover::after {
   background: rgba(0, 0, 0, 0.25);
 }
 
@@ -95,7 +101,7 @@
 }
 
 @media (pointer: coarse), screen and (max-width: 53em) {
-  .filmCard::before {
+  .filmCard::after {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0.35) 100%);
   }
 
